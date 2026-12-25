@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="A friendly, offline-ready math adventure with 60 levels and step-by-step explanations.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Numina — The Number Trail</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Numina home"><span class="brand-mark">n<span>+</span></span><span>numina<span class="brand-sub">THE NUMBER TRAIL</span></span></a>
+      <div class="top-stats"><span class="offline-pill"><i></i> READY OFFLINE</span><span class="stat-chip"><span class="stat-icon">✦</span><b id="totalStars">0</b><span>stars</span></span><button class="icon-button" id="resetButton" aria-label="Reset your progress" title="Reset progress">↻</button></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy"><span class="eyebrow"><span class="sparkle">✳</span> YOUR BRAIN, BUT BRIGHTER</span><h1>Small steps.<br><em>Big brain energy.</em></h1><p>Sixty bite-sized math quests, from the very first sums to brain-bending challenges. Get it wrong? That’s where the good stuff starts.</p><div class="hero-actions"><button class="button button-primary" id="continueButton">Start your adventure <span>→</span></button><span class="micro-proof"><span class="avatar-stack"><i>1</i><i>2</i><i>3</i></span> A little progress adds up.</span></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="math-card card-back">7 × 8 <span>?</span></div><div class="math-card card-front"><span class="card-label">QUICK THINK</span><strong>½ <b>+</b> ½</strong><span class="card-answer">= 1 whole <i>✓</i></span></div><span class="float-star star-a">✳</span><span class="float-star star-b">✦</span><span class="float-dot"></span><div class="art-caption">EVERY EXPERT STARTED HERE</div></div>
+      </section>
+
+      <section class="journey section-block" id="journey">
+        <div class="section-heading"><div><span class="eyebrow">THE LEARNING PATH</span><h2>Pick up where you left off<span class="heading-dot">.</span></h2></div><div class="path-progress"><span><b id="progressText">0</b> / 60 levels</span><div class="progress-track"><i id="progressBar"></i></div></div></div>
+        <div class="level-layout">
+          <aside class="path-aside"><div class="aside-illustration"><span>✦</span><b>60</b><small>little wins<br>waiting for you</small><i>✳</i></div><p>One question at a time. Every answer teaches you something.</p><div class="aside-note"><span>✎</span><span><b>Learning tip</b><br>Take your time. You can try again whenever you need.</span></div></aside>
+          <div class="level-groups" id="levelGroups" aria-label="Level selection"></div>
+        </div>
+      </section>
+      <footer><span class="brand brand-small"><span class="brand-mark">n<span>+</span></span><span>numina<span class="brand-sub">THE NUMBER TRAIL</span></span></span><span>Made for curious minds, everywhere. <b>Even offline.</b></span><button id="aboutButton">How it works</button></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="gameModal" aria-hidden="true">
+    <section class="game-dialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+      <button class="close-button" id="closeGame" aria-label="Close level">×</button>
+      <div class="game-topline"><span class="level-tag" id="levelTag">LEVEL 01</span><span class="attempt-stars" id="attemptStars">○ ○ ○</span><button class="text-button" id="hintButton">Need a hint?</button></div>
+      <div class="game-progress"><i id="gameProgress"></i></div>
+      <div class="game-content"><div class="topic-icon" id="topicIcon">＋</div><span class="eyebrow" id="topicName">WARM UP</span><h2 id="gameTitle">Let's get started.</h2><p class="question-prompt" id="questionPrompt"></p><div class="answer-row"><label class="sr-only" for="answerInput">Your answer</label><input id="answerInput" inputmode="decimal" autocomplete="off" placeholder="Type your answer"/><span id="answerUnit"></span><button class="button button-primary" id="checkAnswer">Check it <span>→</span></button></div><div class="hint-box" id="hintBox" hidden></div><div class="feedback" id="feedback" aria-live="polite" hidden></div></div>
+      <div class="game-footer"><span><i class="tiny-lock">◈</i> Your progress saves on this device</span><span id="levelCategory">FOUNDATIONS</span></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
