@@ -15,7 +15,7 @@
   ];
   const round = n => Math.round((n + Number.EPSILON) * 100) / 100;
   function makeQuestion(level) {
-    const stage = Math.floor((level - 1) / 10), i = (level - 1) % 10, n = i + 1;
+    const stage = Math.floor((level - 1) / 6), i = (level - 1) % 6, n = i + 1;
     let prompt, answer, hint, steps, unit = '', accepted;
     switch (stage) {
       case 0: {
@@ -85,9 +85,9 @@
     groups.innerHTML='';
     stages.forEach((s,gi)=>{
       const group=document.createElement('div');group.className='level-group';
-      const label=document.createElement('div');label.className='group-label';label.innerHTML=`<b>${s.name}</b><span>LEVELS ${String(gi*10+1).padStart(2,'0')}–${String(gi*10+10).padStart(2,'0')}</span>`;
+      const label=document.createElement('div');label.className='group-label';label.innerHTML=`<b>${s.name}</b><span>LEVELS ${String(gi*6+1).padStart(2,'0')}–${String(gi*6+6).padStart(2,'0')}</span>`;
       const nodes=document.createElement('div');nodes.className='group-nodes';
-      for(let j=1;j<=10;j++){const n=gi*10+j,btn=document.createElement('button');btn.className='level-node';btn.type='button';btn.textContent=String(n).padStart(2,'0');btn.setAttribute('aria-label',`Level ${n}${state.stars[n]?' completed':n===state.unlocked?' available':' locked'}`);
+      for(let j=1;j<=6;j++){const n=gi*6+j,btn=document.createElement('button');btn.className='level-node';btn.type='button';btn.textContent=String(n).padStart(2,'0');btn.setAttribute('aria-label',`Level ${n}${state.stars[n]?' completed':n===state.unlocked?' available':' locked'}`);
         if(state.stars[n]){btn.classList.add('completed');btn.innerHTML=`${String(n).padStart(2,'0')}<span class="node-star">★</span>`;}
         else if(n===state.unlocked)btn.classList.add('current');else if(n<state.unlocked)btn.classList.add('available');else btn.disabled=true;
         btn.addEventListener('click',()=>openLevel(n));nodes.append(btn);
